@@ -3,6 +3,7 @@ import { ArrowLeft, BarChart3, Calculator, FileText, Wallet } from 'lucide-react
 import { ROUTE_PATHS } from '@/lib/index';
 import { CtaBand, PageHero } from '@/components/PageHero';
 import { Reveal, SectionHead } from '@/components/Reveal';
+import { Faq } from '@/components/Faq';
 import { BusinessNetCalculator } from '@/components/tools/BusinessNetCalculator';
 
 const dealers = [
@@ -73,6 +74,8 @@ export default function Business() {
           <Link to={ROUTE_PATHS.SYSTEMS} className="justify-self-start rounded-full bg-gold px-7 py-3.5 font-bold text-deep transition hover:bg-white md:justify-self-end">למערכות שלנו</Link>
         </div>
       </section>
+
+      <Faq route={ROUTE_PATHS.BUSINESS} />
 
       <CtaBand title="רוצים לדעת כמה העסק באמת מרוויח?" topic="ייעוץ וליווי עסקי" text="שלחו דוחות או בואו לשיחה, ונבנה תמונת מצב ברורה." />
     </div>

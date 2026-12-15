@@ -4,6 +4,7 @@ import { ROUTE_PATHS } from '@/lib/index';
 import { mortgageTracks } from '@/data/index';
 import { CtaBand, PageHero } from '@/components/PageHero';
 import { Reveal, SectionHead } from '@/components/Reveal';
+import { Faq } from '@/components/Faq';
 import { MortgageCalculator } from '@/components/tools/MortgageCalculator';
 import { ReverseMortgageSim } from '@/components/tools/ReverseMortgageSim';
 
@@ -107,6 +108,8 @@ export default function Mortgage() {
           </div>
         </section>
       )}
+
+      <Faq route={track.path} />
 
       <CtaBand title={`רוצים לבדוק מה מתאים לכם ב${track.label}?`} topic={track.title} text="שיחת היכרות ראשונה ללא התחייבות." />
     </div>

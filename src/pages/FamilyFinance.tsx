@@ -3,6 +3,7 @@ import { ArrowLeft, CreditCard, Landmark, LineChart, Target } from 'lucide-react
 import { ROUTE_PATHS } from '@/lib/index';
 import { CtaBand, PageHero } from '@/components/PageHero';
 import { Reveal, SectionHead } from '@/components/Reveal';
+import { Faq } from '@/components/Faq';
 import { FamilyHealthCheck } from '@/components/tools/FamilyHealthCheck';
 
 const analysis = [
@@ -74,6 +75,8 @@ export default function FamilyFinance() {
           <Link to={ROUTE_PATHS.SYSTEMS} className="justify-self-start rounded-full bg-gold px-7 py-3.5 font-bold text-deep transition hover:bg-white md:justify-self-end">למערכות שלנו</Link>
         </div>
       </section>
+
+      <Faq route={ROUTE_PATHS.FAMILY_FINANCE} />
 
       <CtaBand title="מוכנים להפסיק לחשוש מסוף החודש?" topic="ייעוץ לכלכלת המשפחה" text="נתחיל בשיחה קצרה ובניתוח ראשוני של המצב." />
     </div>

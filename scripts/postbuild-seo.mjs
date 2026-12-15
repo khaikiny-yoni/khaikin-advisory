@@ -5,6 +5,7 @@ import path from 'node:path';
 
 const dist = path.resolve('dist');
 const seo = JSON.parse(fs.readFileSync('src/data/seo.json', 'utf8'));
+const faq = JSON.parse(fs.readFileSync('src/data/faq.json', 'utf8'));
 const base = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const today = new Date().toISOString().slice(0, 10);
@@ -48,6 +49,17 @@ function page(route, meta) {
       url,
       areaServed: { '@type': 'Country', name: 'ישראל' },
       provider: { '@type': 'FinancialService', name: seo.siteName, url: `${seo.site}/` },
+    });
+  }
+  if (faq[route]) {
+    extra.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq[route].items.map((it) => ({
+        '@type': 'Question',
+        name: it.q,
+        acceptedAnswer: { '@type': 'Answer', text: it.a },
+      })),
     });
   }
   const ld = extra.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n    ');

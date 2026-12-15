@@ -36,6 +36,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Prerender page content for crawlers
+        continue-on-error: true
+        run: |
+          npm install --no-save playwright-core
+          node scripts/prerender.mjs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -25,6 +25,10 @@ jobs:
         continue-on-error: true
       - name: Build
         run: npm run build
+      - name: Prerender page content for crawlers
+        run: |
+          npm install --no-save playwright-core
+          node scripts/prerender.mjs
       - name: Upload build for preview
         uses: actions/upload-artifact@v4
         with:
